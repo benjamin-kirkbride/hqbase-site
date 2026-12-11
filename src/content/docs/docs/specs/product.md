@@ -111,6 +111,16 @@ multi-domain administration.
 - Every person signs in with a unique login email that does not use a domain connected to the
   workspace. The workspace owner&apos;s login is an authentication and recovery identity; it never
   implicitly becomes a shared mailbox.
+- A person signs in with a password or a passkey. Every passkey use requires user verification.
+  A person with a passkey can turn password sign-in off. While it is off, they cannot remove their
+  last passkey, and the password cannot create a session or confirm a sensitive action.
+- An owner or admin who has a passkey can require passkeys for every person, owners included. A
+  person without a passkey can then only add one, and adding it turns their password sign-in off.
+  The same sign-in requirements apply to OAuth and MCP access. Machine agent credentials are not
+  people, so the policy does not change them.
+- Reset sign-in removes a person's passkeys, ends their sessions and connected-app access, turns
+  password sign-in on, and issues a temporary password. Only an owner can reset an owner. Nobody can
+  reset their own account.
 - A person and a machine agent are separate identities. A machine agent has no login account or
   workspace role. Its bearer credential and exact mailbox grants give it no implicit owner, admin,
   domain, future-mailbox, or catch-all access.

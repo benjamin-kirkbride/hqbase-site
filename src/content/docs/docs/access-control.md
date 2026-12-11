@@ -102,6 +102,46 @@ password fields. New passwords use 8 to 128 characters and require confirmation.
 a safe same-origin return path lets a pending sign-in resume; untrusted external return addresses
 are ignored.
 
+## Sign in with passkeys
+
+A passkey lets a person sign in when they unlock their device with a PIN, fingerprint, or face
+check. HQBase accepts passkeys that a password manager or platform account syncs, and security
+keys. Every passkey use must include the unlock step.
+
+Add, rename, and remove passkeys in **Settings → Sign-in**. These changes need a recent sign-in.
+On the login page, select **Sign in with a passkey**, or select the passkey that your browser
+offers in the email field.
+
+A person with at least one passkey can turn password sign-in off. Then the password does not work
+for sign-in or to confirm a sensitive action. While password sign-in is off, HQBase does not let
+the person remove their last passkey.
+
+### Require passkeys
+
+An owner or admin can turn on **Require passkeys** in **Settings → Sign-in**. They must add their
+own passkey first. The policy applies to every person, owners included:
+
+- When the policy turns on, password sign-in turns off for each person who already has a passkey.
+- A person without a passkey must add one after their next sign-in. Until they do, they cannot
+  use the workspace or connect an AI tool, and their existing AI tool connections stop working.
+- When the person adds the passkey, their password sign-in turns off.
+- A person created with a temporary password signs in with it once and then adds a passkey instead
+  of a new password. After that, the temporary password does not work.
+- While the policy is on, nobody can turn password sign-in on again.
+
+Machine agent credentials do not belong to a person, so the policy does not change them.
+
+### Reset sign-in
+
+If a person loses their passkeys, an owner or admin can select **Reset sign-in** from the person's
+actions menu in **Settings → People**. HQBase removes the person's passkeys, ends their sessions and
+connected-app access, turns password sign-in on, and shows a new temporary password once. Only an
+owner can reset another owner. Nobody can reset their own account. If the workspace requires
+passkeys, the person adds a new passkey after they sign in.
+
+A sole owner who loses every passkey can [recover owner sign-in](/docs/operations/#recover-owner-sign-in)
+with Wrangler or the Cloudflare dashboard.
+
 ## Add people
 
 Owners and admins can add someone in either of these ways:

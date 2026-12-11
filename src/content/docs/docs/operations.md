@@ -48,6 +48,27 @@ Create a new checkpoint before an update. Older checkpoint files require manual 
 the restore command cannot verify their release identity. D1 checkpoint availability depends
 on the account Time Travel window. A checkpoint cannot restore deleted R2 objects.
 
+## Recover owner sign-in
+
+Use this procedure only when no other owner can reset your sign-in, and password sign-in is off
+for your account. It removes your passkeys and turns password sign-in on. Replace
+`owner@example.com` with your login email.
+
+From the checkout that deploys the workspace, run:
+
+```sh
+pnpm exec wrangler d1 execute DB --remote --command "
+  DELETE FROM passkey WHERE userId = (SELECT id FROM \"user\" WHERE email = 'owner@example.com');
+  INSERT INTO user_sign_in_settings (user_id, password_sign_in_enabled, updated_at)
+  SELECT id, 1, strftime('%Y-%m-%dT%H:%M:%fZ', 'now') FROM \"user\" WHERE email = 'owner@example.com'
+  ON CONFLICT(user_id) DO UPDATE SET password_sign_in_enabled = 1, updated_at = excluded.updated_at;"
+```
+
+You can also run the same two SQL statements in the D1 console of the Cloudflare dashboard.
+
+Then sign in with your password. If you do not know it, use **Forgot password?** first. If the
+workspace requires passkeys, HQBase asks you to add a new passkey after you sign in.
+
 ## Automatic cleanup
 
 HQBase processes deletion rules, Trash cleanup, expired sessions, retries, and unused R2 objects
