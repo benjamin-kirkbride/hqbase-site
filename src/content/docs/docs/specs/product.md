@@ -119,7 +119,8 @@ multi-domain administration.
   The same sign-in requirements apply to OAuth and MCP access. Machine agent credentials are not
   people, so the policy does not change them.
 - Reset sign-in removes a person's passkeys, ends their sessions and connected-app access, turns
-  password sign-in on, and issues a temporary password. Only an owner can reset an owner. Nobody can
+  password sign-in on, and issues a temporary password. HQBase emails the person who was reset,
+  without the temporary password, so a reset cannot stay silent. Only an owner can reset an owner. Nobody can
   reset their own account.
 - A person and a machine agent are separate identities. A machine agent has no login account or
   workspace role. Its bearer credential and exact mailbox grants give it no implicit owner, admin,

@@ -135,8 +135,9 @@ Machine agent credentials do not belong to a person, so the policy does not chan
 
 If a person loses their passkeys, an owner or admin can select **Reset sign-in** from the person's
 actions menu in **Settings → People**. HQBase removes the person's passkeys, ends their sessions and
-connected-app access, turns password sign-in on, and shows a new temporary password once. Only an
-owner can reset another owner. Nobody can reset their own account. If the workspace requires
+connected-app access, turns password sign-in on, and shows a new temporary password once. HQBase
+also emails the person to say who reset their sign-in and when, if a sending mailbox is ready. The
+audit record shows whether the email went out. Only an owner can reset another owner. Nobody can reset their own account. If the workspace requires
 passkeys, the person adds a new passkey after they sign in.
 
 A sole owner who loses every passkey can [recover owner sign-in](/docs/operations/#recover-owner-sign-in)
